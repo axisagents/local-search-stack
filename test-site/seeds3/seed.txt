@@ -1,0 +1,9 @@
+http://127.0.0.1:8765/delayed.html
+http://127.0.0.1:8765/delayed-silent.html
+http://127.0.0.1:8765/ticker.html
+http://127.0.0.1:8765/selector.html
+http://127.0.0.1:8765/selector-nomap.html
+http://127.0.0.1:8765/js.html
+http://localhost:8765/static.html
+http://localhost:8765/js.html
+http://localhost:8765/doc.pdf

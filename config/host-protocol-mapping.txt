@@ -1,0 +1,6 @@
+# <hostname><TAB><plugin id>. Hosts listed here render in headless Chrome.
+# Everything else uses plain HTTP (the protocol: lines below).
+# 127.0.0.1 is only here for the smoke test; replace it with your JS-heavy hosts.
+protocol:http	org.apache.nutch.protocol.http.Http
+protocol:https	org.apache.nutch.protocol.http.Http
+127.0.0.1	org.apache.nutch.protocol.interactiveselenium.Http

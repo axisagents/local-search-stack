@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>Delayed JS test page</title></head>
+<body><div id="app">Loading...</div>
+<script>
+  // Like a real app waiting on an API call: the marker appears 1.5s after load.
+  setTimeout(function () {
+    document.getElementById("app").textContent =
+      "Rendered after delay: " + ["otter", "violet", 9000 + 20].join("-");
+  }, 1500);
+</script></body></html>

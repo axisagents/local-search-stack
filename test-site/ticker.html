@@ -1,0 +1,6 @@
+<!doctype html><html><head><title>Never settles</title></head>
+<body><p>Ticker marker: lynx-amber-6604</p><p id="t">0</p>
+<script>
+  // Changes forever, like a live price or clock. Must stop at the cap.
+  var n = 0; setInterval(function () { document.getElementById("t").textContent = ++n; }, 300);
+</script></body></html>

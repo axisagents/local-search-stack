@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>Silent delayed page</title></head>
+<body><div id="app"></div>
+<script>
+  // Empty placeholder, no loading text: only the settle wait can catch this.
+  setTimeout(function () {
+    document.getElementById("app").textContent =
+      "Quiet arrival: " + ["heron", "slate", 3000 + 318].join("-");
+  }, 500);
+</script></body></html>

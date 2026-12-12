@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!-- Source of truth for Nutch settings. bin/crawl.sh copies this into
+     nutch/conf/ and fills in @CHROME_BINARY@.
+     index-more is left out: in 1.23 it can't load conf/date-styles.txt from a
+     path containing a space. Add it back if your path has none. Edit here, not in nutch/conf. -->
+<configuration>
+  <property>
+    <name>http.agent.name</name>
+    <value>LocalCrawler</value>
+  </property>
+  <property>
+    <name>plugin.includes</name>
+    <value>protocol-(http|interactiveselenium)|urlfilter-regex|parse-(html|tika)|index-(basic|anchor)|indexer-solr|scoring-opic|urlnormalizer-(pass|regex|basic)</value>
+  </property>
+
+  <!-- Headless Chrome for hosts mapped to protocol-interactiveselenium in
+       host-protocol-mapping.txt. The selenium.* settings below are read by
+       lib-selenium, which that plugin uses. -->
+  <property>
+    <name>selenium.driver</name>
+    <value>chrome</value>
+  </property>
+  <property>
+    <!-- In Nutch 1.23 this is the Chrome binary (not chromedriver) for driver=chrome.
+         chromedriver adds the use-mock-keychain and password-store=basic flags itself,
+         so there is no macOS keychain prompt. A wrapper script can't go here:
+         chromedriver fails to start Chrome through one. -->
+    <name>selenium.grid.binary</name>
+    <value>@CHROME_BINARY@</value>
+  </property>
+  <property>
+    <name>selenium.enable.headless</name>
+    <value>true</value>
+  </property>
+  <property>
+    <!-- In 1.23 this is the page-load timeout in seconds, not a fixed sleep.
+         On timeout Nutch keeps whatever had rendered. -->
+    <name>page.load.delay</name>
+    <value>15</value>
+  </property>
+
+  <!-- Wait for late content before reading the page. The handler source is in
+       handler/, built into the plugin by bin/build-handler.sh. -->
+  <property>
+    <name>interactiveselenium.handlers</name>
+    <value>WaitForContentHandler</value>
+  </property>
+  <property>
+    <!-- Hard cap per page, in ms. Pages are indexed with whatever rendered by then. -->
+    <name>waitforcontent.max.ms</name>
+    <value>10000</value>
+  </property>
+  <property>
+    <!-- Settle mode: page counts as done when text and element count are
+         unchanged this long and no spinner, skeleton or "Loading..." shows.
+         Content that arrives after a longer silence is missed: use a selector. -->
+    <name>waitforcontent.quiet.ms</name>
+    <value>1000</value>
+  </property>
+  <property>
+    <name>waitforcontent.poll.ms</name>
+    <value>200</value>
+  </property>
+  <property>
+    <!-- Selector mode: key=CSS selector, entries separated by ";". The key is a
+         host (also matches subdomains) or a URL prefix starting with http.
+         The wait ends when the selector matches an element with visible text.
+         Example: example.com=main article;https://app.example.org/docs/=#content -->
+    <name>waitforcontent.selectors</name>
+    <value>http://127.0.0.1:8765/selector.html=#late</value>
+  </property>
+
+  <!-- The selenium plugins store the rendered DOM but keeps the raw response's
+       Content-Length. When the rendered page is smaller than the raw HTML,
+       Nutch thinks it was truncated and skips parsing it. -->
+  <property>
+    <name>parser.skip.truncated</name>
+    <value>false</value>
+  </property>
+
+  <!-- Stay on the seed sites. Set false to follow links off-site. -->
+  <property>
+    <name>db.ignore.external.links</name>
+    <value>true</value>
+  </property>
+</configuration>

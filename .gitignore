@@ -1,0 +1,12 @@
+# Downloaded binaries and runtime data. Recreate with bin/setup.sh.
+/downloads/
+/jdk/
+/chrome/
+/nutch/
+/solr/
+/crawls/
+/logs/
+/seeds/
+*.log
+.DS_Store
+/handler/build/

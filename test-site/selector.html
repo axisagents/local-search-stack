@@ -1,0 +1,10 @@
+<!doctype html><html><head><title>Selector page</title></head>
+<body><p>Fetching your dashboard</p><div id="late"></div>
+<script>
+  // Quiet for 3s with no loading words, then the content arrives.
+  // Settle mode gives up at ~1s; selector mode (#late) waits for it.
+  setTimeout(function () {
+    document.getElementById("late").textContent =
+      "Selector marker: " + ["birch", "cobalt", 8000 + 245].join("-");
+  }, 3000);
+</script></body></html>

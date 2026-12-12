@@ -1,0 +1,7 @@
+<!doctype html><html><head><title>JS test page</title></head>
+<body><div id="app">Loading...</div>
+<script>
+  // The marker is assembled at runtime so it never appears in the raw HTML.
+  document.getElementById("app").textContent =
+    "Rendered by JavaScript: " + ["zebra", "quartz", 7000 + 731].join("-");
+</script></body></html>
