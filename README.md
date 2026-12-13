@@ -18,6 +18,9 @@ about 1.3 GB of disk. Nothing is installed outside this folder.
 This is not a web search engine. It only searches pages you've told it to
 crawl, so you bring the starting URLs.
 
+Using this from an AI agent? [AGENTS.md](AGENTS.md) has when to use it, tested
+search queries and fixes for missing pages.
+
 ## Quick start
 
 ```bash
