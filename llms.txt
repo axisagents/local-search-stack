@@ -1,0 +1,21 @@
+# local-search-stack
+
+> Crawl websites and search their text locally on a Mac with Apple Silicon. Apache Nutch crawls, Apache Tika extracts text from HTML and PDFs, Apache Solr indexes and searches it, and headless Chrome renders JavaScript pages. No API key and no per-page cost. It doesn't find unknown URLs: you supply the starting pages. MIT.
+
+## Docs
+
+- [README](README.md): quick start, browser rendering, waiting for late content, smoke test results
+- [AGENTS.md](AGENTS.md): when to use it, crawl and search commands, fixes for missing pages, rules for AI agents
+
+## Scripts
+
+- [bin/setup.sh](bin/setup.sh): downloads and unpacks Java, Nutch, Solr and Chrome (about 1.3 GB on disk)
+- [bin/start.sh](bin/start.sh): starts Solr on 127.0.0.1:8983
+- [bin/crawl.sh](bin/crawl.sh): crawls a folder of seed URLs and indexes the text
+- [bin/stop.sh](bin/stop.sh): stops Solr
+
+## Config
+
+- [config/nutch-site.xml](config/nutch-site.xml): crawl settings and page waits
+- [config/host-protocol-mapping.txt](config/host-protocol-mapping.txt): which hosts render in Chrome
+- [config/regex-urlfilter.txt](config/regex-urlfilter.txt): which URLs are skipped
